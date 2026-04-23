@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Downtown Brews — 5 Must-Visit Coffee Shops on S. Mohammed bin Rashid Blvd</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f0b08;
+        --bg-2: #1a1410;
+        --card: #1f1813;
+        --card-2: #2a2018;
+        --line: #3a2d22;
+        --text: #f6efe6;
+        --muted: #b8a898;
+        --accent: #d89156;
+        --accent-2: #f0b37a;
+        --gold: #e6c88a;
+        --radius: 18px;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .serif {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 18px 5%;
+        backdrop-filter: blur(14px);
+        background: rgba(15, 11, 8, 0.7);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: "Fraunces", serif;
+        font-weight: 800;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 16px var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-2);
+      }
+
+      .cta-btn {
+        background: var(--accent);
+        color: #1a1008;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(216, 145, 86, 0.4);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        padding: 140px 5% 80px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        background:
+          radial-gradient(ellipse at top right, rgba(216, 145, 86, 0.15), transparent 50%),
+          radial-gradient(ellipse at bottom left, rgba(230, 200, 138, 0.08), transparent 50%);
+      }
+
+      .hero-content h1 {
+        font-size: clamp(42px, 6vw, 84px);
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+
+      .hero-content h1 .accent {
+        background: linear-gradient(120deg, var(--accent-2), var(--gold));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-style: italic;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        margin-bottom: 24px;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(216, 145, 86, 0.08);
+      }
+
+      .hero-content p.lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 520px;
+        margin-bottom: 36px;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent-2);
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+
+      .stat .num {
+        font-family: "Fraunces", serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .stat .label {
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-visual {
+        position: relative;
+        aspect-ratio: 3/4;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80")
+          center/cover;
+      }
+
+      .hero-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 50%, rgba(15, 11, 8, 0.8) 100%);
+      }
+
+      .hero-card {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        right: 24px;
+        background: rgba(31, 24, 19, 0.85);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 2;
+      }
+
+      .hero-card .title {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .hero-card .sub {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* SECTION HEADER */
+      section {
+        padding: 100px 5%;
+      }
+
+      .section-head {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(32px, 4vw, 52px);
+        margin-bottom: 16px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* CAFES GRID */
+      .cafes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 28px;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .cafe-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.3s, border-color 0.3s;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .cafe-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--accent);
+      }
+
+      .cafe-img {
+        height: 240px;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .cafe-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba(31, 24, 19, 0.6) 100%);
+      }
+
+      .cafe-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(15, 11, 8, 0.7);
+        backdrop-filter: blur(10px);
+        color: var(--gold);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid rgba(230, 200, 138, 0.2);
+        z-index: 2;
+      }
+
+      .cafe-rating {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(15, 11, 8, 0.75);
+        backdrop-filter: blur(10px);
+        padding: 6px 12px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 13px;
+        z-index: 2;
+      }
+
+      .cafe-body {
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cafe-body h3 {
+        font-family: "Fraunces", serif;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .cafe-location {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .cafe-desc {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 20px;
+        flex: 1;
+      }
+
+      .cafe-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        background: var(--card-2);
+        color: var(--accent-2);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .cafe-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .cafe-meta .hours {
+        color: var(--muted);
+      }
+
+      .cafe-meta .price {
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      /* MAP SECTION */
+      .map-section {
+        background: var(--bg-2);
+      }
+
+      .map-wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 40px;
+        align-items: stretch;
+      }
+
+      .map-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .map-item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .map-item:hover,
+      .map-item.active {
+        border-color: var(--accent);
+        background: var(--card-2);
+      }
+
+      .map-num {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #1a1008;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-family: "Fraunces", serif;
+      }
+
+      .map-item-info .name {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .map-item-info .addr {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .map-canvas {
+        background: linear-gradient(135deg, #2a2018, #1a1410);
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        position: relative;
+        min-height: 520px;
+        overflow: hidden;
+      }
+
+      .map-canvas svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .pin {
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+
+      .pin:hover,
+      .pin.active {
+        transform: scale(1.3);
+      }
+
+      .burj {
+        font-family: "Fraunces", serif;
+        font-size: 11px;
+        fill: var(--gold);
+        letter-spacing: 0.2em;
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 60px 5% 40px;
+        text-align: center;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer .logo {
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding-top: 110px;
+        }
+        .hero-visual {
+          max-width: 500px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .map-wrap {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .hero-stats {
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <span class="logo-dot"></span>
+        Downtown Brews
+      </div>
+      <ul class="nav-links">
+        <li><a href="#cafes">Cafés</a></li>
+        <li><a href="#map">Map</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button class="cta-btn">Plan My Route</button>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">◉ Downtown Dubai · Coffee Guide</span>
+        <h1 class="serif">
+          Five coffees<br />along the <span class="accent">Boulevard</span>.
+        </h1>
+        <p class="lead">
+          A curated walk through the most loved cafés on Sheikh Mohammed bin Rashid
+          Boulevard — from rooftop espresso with Burj Khalifa views to Japanese-inspired
+          pour-overs above the Dubai Fountain.
+        </p>
+        <div class="hero-ctas">
+          <button class="cta-btn">Start the Tour →</button>
+          <a href="#cafes" class="btn-secondary">See all 5 cafés</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">5</div>
+            <div class="label">Curated Cafés</div>
+          </div>
+          <div class="stat">
+            <div class="num">1.2<span style="font-size: 20px">km</span></div>
+            <div class="label">Walking Route</div>
+          </div>
+          <div class="stat">
+            <div class="num">4.6★</div>
+            <div class="label">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="title">Roasters Specialty Coffee</div>
+          <div class="sub">Yansoon 1 · Rooftop · Burj Khalifa views</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CAFES -->
+    <section id="cafes">
+      <div class="section-head">
+        <h2 class="serif">The five to know</h2>
+        <p>
+          Hand-picked spots along S. Mohammed bin Rashid Blvd — each with its own
+          character, from flagship roasteries to minimalist Japanese bars.
+        </p>
+      </div>
+      <div class="cafes" id="cafes-grid"></div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="map-section">
+      <div class="section-head">
+        <h2 class="serif">Walk the boulevard</h2>
+        <p>All five cafés within a short stroll along the Burj Khalifa lake.</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-list" id="map-list"></div>
+        <div class="map-canvas">
+          <svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lake" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a3a4a" />
+                <stop offset="100%" stop-color="#0f2430" />
+              </linearGradient>
+              <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3a2d22" />
+                <stop offset="100%" stop-color="#4a3a2a" />
+              </linearGradient>
+            </defs>
+
+            <!-- Lake -->
+            <path
+              d="M 180 180 Q 240 140, 360 170 Q 440 200, 420 300 Q 380 380, 280 370 Q 180 360, 160 280 Q 150 220, 180 180 Z"
+              fill="url(#lake)"
+              opacity="0.8"
+            />
+            <text x="280" y="285" text-anchor="middle" fill="#4a7a8a" font-size="11" font-family="Inter">
+              Burj Lake
+            </text>
+
+            <!-- Boulevard (curved road) -->
+            <path
+              d="M 60 440 Q 150 430, 230 400 Q 310 360, 390 340 Q 480 320, 550 260 Q 580 210, 560 140"
+              stroke="url(#road)"
+              stroke-width="18"
+              fill="none"
+              stroke-linecap="round"
+              opacity="0.6"
+            />
+            <path
+              d="M 60 440 Q 150 430, 230 400 Q 310 360, 390 340 Q 480 320, 550 260 Q 580 210, 560 140"
+              stroke="#d89156"
+              stroke-width="2"
+              stroke-dasharray="6 10"
+              fill="none"
+              opacity="0.5"
+            />
+
+            <!-- Burj Khalifa symbol -->
+            <polygon points="305,120 295,60 285,120" fill="#e6c88a" opacity="0.5" />
+            <polygon points="305,120 315,50 320,120" fill="#d89156" opacity="0.6" />
+            <text x="305" y="40" class="burj" text-anchor="middle">BURJ KHALIFA</text>
+
+            <!-- PINS -->
+            <g class="pin" data-id="1">
+              <circle cx="120" cy="430" r="16" fill="#d89156" stroke="#1a1008" stroke-width="3" />
+              <text x="120" y="434" text-anchor="middle" fill="#1a1008" font-weight="700" font-size="13">
+                1
+              </text>
+            </g>
+            <g class="pin" data-id="2">
+              <circle cx="260" cy="390" r="16" fill="#d89156" stroke="#1a1008" stroke-width="3" />
+              <text x="260" y="394" text-anchor="middle" fill="#1a1008" font-weight="700" font-size="13">
+                2
+              </text>
+            </g>
+            <g class="pin" data-id="3">
+              <circle cx="400" cy="345" r="16" fill="#d89156" stroke="#1a1008" stroke-width="3" />
+              <text x="400" y="349" text-anchor="middle" fill="#1a1008" font-weight="700" font-size="13">
+                3
+              </text>
+            </g>
+            <g class="pin" data-id="4">
+              <circle cx="510" cy="285" r="16" fill="#d89156" stroke="#1a1008" stroke-width="3" />
+              <text x="510" y="289" text-anchor="middle" fill="#1a1008" font-weight="700" font-size="13">
+                4
+              </text>
+            </g>
+            <g class="pin" data-id="5">
+              <circle cx="565" cy="175" r="16" fill="#d89156" stroke="#1a1008" stroke-width="3" />
+              <text x="565" y="179" text-anchor="middle" fill="#1a1008" font-weight="700" font-size="13">
+                5
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="max-width: 820px; margin: 0 auto; text-align: center">
+      <h2 class="serif" style="font-size: clamp(28px, 3.5vw, 42px); margin-bottom: 20px">
+        Made for coffee wanderers.
+      </h2>
+      <p style="color: var(--muted); font-size: 17px">
+        This is a prototype guide to help visitors and locals discover the best
+        specialty coffee experiences along one of Dubai's most iconic streets. Ratings
+        and hours reflect publicly available information; always confirm on-site.
+      </p>
+    </section>
+
+    <footer>
+      <div class="logo"><span class="logo-dot"></span>Downtown Brews</div>
+      <p>A prototype · Downtown Dubai · Sheikh Mohammed bin Rashid Boulevard</p>
+    </footer>
+
+    <script>
+      const cafes = [
+        {
+          id: 1,
+          name: "Roasters Specialty Coffee",
+          badge: "Flagship",
+          rating: 4.7,
+          location: "Yansoon 1, S. Mohammed bin Rashid Blvd",
+          desc: "Direct-trade espresso, precision pour-overs and gourmet breakfasts on a rooftop with Burj Khalifa views. The specialty destination on the Boulevard.",
+          tags: ["Pour-Over", "Rooftop", "Pet-friendly", "Work-friendly"],
+          hours: "7:00 AM – 12:00 AM",
+          price: "$$$",
+          img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 2,
+          name: "Starbucks · Boulevard Plaza",
+          badge: "Classic",
+          rating: 4.3,
+          location: "Boulevard Plaza, S. Mohammed bin Rashid Blvd",
+          desc: "Dependable morning ritual with wide seating, WiFi, and the familiar Starbucks menu — right at the base of the iconic Boulevard Plaza towers.",
+          tags: ["WiFi", "Dine-in", "Seasonal drinks"],
+          hours: "7:00 AM – 10:30 PM",
+          price: "$$",
+          img: "https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 3,
+          name: "Coffee Planet",
+          badge: "Local Roaster",
+          rating: 4.4,
+          location: "Foundry Building, S. Mohammed bin Rashid Blvd",
+          desc: "A UAE-born roaster serving single-origin espresso and bakery classics, with outdoor seating and direct views of the Burj Khalifa.",
+          tags: ["Single-origin", "Outdoor seating", "Bakery"],
+          hours: "8:00 AM – 10:00 PM",
+          price: "$$",
+          img: "https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 4,
+          name: "The Coffee · Souk Al Bahar",
+          badge: "Japanese-inspired",
+          rating: 4.6,
+          location: "Level 3, Souk Al Bahar (off S. Mohammed bin Rashid Blvd)",
+          desc: "A minimalist bar on Level 3 of Souk Al Bahar. Brazilian-roasted beans, V60 & Chemex pours, matcha lattes and gelato frappes above the Dubai Fountain.",
+          tags: ["V60", "Chemex", "Matcha", "Fountain view"],
+          hours: "8:00 AM – 12:00 AM",
+          price: "$$",
+          img: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 5,
+          name: "% Arabica · Dubai Mall",
+          badge: "Minimalist",
+          rating: 4.5,
+          location: "Dubai Mall (adjacent to S. Mohammed bin Rashid Blvd)",
+          desc: "The Kyoto-born café known for its clean aesthetic and signature Kyoto Latte. A photogenic pit-stop at the end of the Boulevard stroll.",
+          tags: ["Kyoto Latte", "Minimal", "Specialty"],
+          hours: "10:00 AM – 12:00 AM",
+          price: "$$$",
+          img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+        },
+      ];
+
+      const grid = document.getElementById("cafes-grid");
+      const mapList = document.getElementById("map-list");
+
+      cafes.forEach((c) => {
+        grid.insertAdjacentHTML(
+          "beforeend",
+          `
+          <article class="cafe-card" data-id="${c.id}">
+            <div class="cafe-img" style="background-image:url('${c.img}')">
+              <span class="cafe-badge">${c.badge}</span>
+              <span class="cafe-rating">★ ${c.rating}</span>
+            </div>
+            <div class="cafe-body">
+              <h3>${c.name}</h3>
+              <div class="cafe-location">◉ ${c.location}</div>
+              <p class="cafe-desc">${c.desc}</p>
+              <div class="cafe-tags">
+                ${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <div class="cafe-meta">
+                <span class="hours">${c.hours}</span>
+                <span class="price">${c.price}</span>
+              </div>
+            </div>
+          </article>
+        `,
+        );
+
+        mapList.insertAdjacentHTML(
+          "beforeend",
+          `
+          <div class="map-item" data-id="${c.id}">
+            <div class="map-num">${c.id}</div>
+            <div class="map-item-info">
+              <div class="name">${c.name}</div>
+              <div class="addr">${c.location}</div>
+            </div>
+          </div>
+        `,
+        );
+      });
+
+      // Interaction: link pins <-> list
+      const pins = document.querySelectorAll(".pin");
+      const items = document.querySelectorAll(".map-item");
+
+      function activate(id) {
+        pins.forEach((p) => p.classList.toggle("active", p.dataset.id === id));
+        items.forEach((i) => i.classList.toggle("active", i.dataset.id === id));
+      }
+
+      pins.forEach((p) => p.addEventListener("mouseenter", () => activate(p.dataset.id)));
+      items.forEach((i) => i.addEventListener("mouseenter", () => activate(i.dataset.id)));
+      items.forEach((i) =>
+        i.addEventListener("click", () => {
+          document
+            .querySelector(`.cafe-card[data-id="${i.dataset.id}"]`)
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+        }),
+      );
+    </script>
+  </body>
+</html>
